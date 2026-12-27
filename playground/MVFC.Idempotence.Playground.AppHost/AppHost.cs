@@ -2,7 +2,7 @@
 
 var redis = builder.AddRedis("idempotency-cache");
 
-builder.AddProject<Projects.MVFC_Idempotence_Playground_Api>("api")
+builder.AddDotnetProject("api", "../MVFC.Idempotence.Playground.Api/MVFC.Idempotence.Playground.Api.csproj")
        .WithReference(redis)
        .WaitFor(redis);
 

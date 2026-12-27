@@ -13,7 +13,17 @@ public sealed class AspireFixture : IAsyncLifetime
         await _appHost.StartAsync().ConfigureAwait(false);
 
         _http = _appHost.CreateHttpClient("api");
-        Api = RestService.For<IApiService>(_http);
+        Api = RestService.ForGenerated<IApiService>(_http, new RefitSettings
+        {
+            ContentSerializer = new SystemTextJsonContentSerializer(new JsonSerializerOptions(JsonSerializerDefaults.Web)
+            {
+                TypeInfoResolver = new DefaultJsonTypeInfoResolver(),
+                Converters =
+                {
+                    new JsonStringEnumConverter(JsonNamingPolicy.CamelCase),
+                },
+            }),
+        });
     }
 
     public async ValueTask DisposeAsync()

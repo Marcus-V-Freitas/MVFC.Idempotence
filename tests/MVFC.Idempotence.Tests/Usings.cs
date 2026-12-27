@@ -29,3 +29,6 @@ global using Projects;
 global using Microsoft.Extensions.Hosting;
 global using NSubstitute.ReturnsExtensions;
 global using Microsoft.Extensions.Caching.Distributed;
+global using System.Text.Json;
+global using System.Text.Json.Serialization;
+global using System.Text.Json.Serialization.Metadata;

@@ -5,6 +5,24 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.0.1] - 2026-12-27
+
+### Changed
+
+- Updated `MVFC.Idempotence.Playground.AppHost` to use `Microsoft.NET.Sdk` with `Aspire.Hosting.Dotnet` and `builder.AddDotnetProject(...)` instead of `Aspire.AppHost.Sdk` and `builder.AddProject<...>()`.
+- Updated `AspireFixture` to use `RestService.ForGenerated<IApiService>` with explicit `SystemTextJsonContentSerializer` configuration for Refit 18 compatibility.
+- Added global usings for `System.Text.Json`, `System.Text.Json.Serialization`, and `System.Text.Json.Serialization.Metadata` in `MVFC.Idempotence.Tests`.
+- Updated NuGet dependencies in `Directory.Packages.props`:
+  - `Aspire.Hosting.*` to `17.0.2` (and added `Aspire.Hosting.Dotnet`)
+  - `MessagePack` to `4.1.2`
+  - `MVFC.Aspire.Helpers.Redis` to `15.1.0`
+  - `refit` to `18.2.1`
+  - `MVFC.Pack.Analyzers` to `5.0.1`
+  - `MinVer` to `8.0.0` (from `8.1.0-alpha.1`)
+  - `Microsoft.Extensions.Caching.Hybrid` to `11.1.0` (`net11.0`) / `[10.11.1]` (`net10.0`)
+  - `Microsoft.Extensions.Caching.StackExchangeRedis` to `11.0.1` (`net11.0`) / `[10.0.16]` (`net10.0`)
+  - `Microsoft.NET.Test.Sdk` to `18.13.0`, `xunit.v3` to `4.0.4`, `xunit.runner.visualstudio` to `4.0.2`, `coverlet.collector` to `10.1.1`
+
 ## [2.0.0] - 2026-11-12
 
 ### Added
@@ -156,6 +174,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Configurable header names and allowed HTTP methods. (commit de75b7a)  
   <https://github.com/Marcus-V-Freitas/MVFC.Idempotence/commit/de75b7ad853296230f81232c028e1215ba056805d>
 
+[2.0.1]: https://github.com/Marcus-V-Freitas/MVFC.Idempotence/compare/v2.0.0...v2.0.1
 [2.0.0]: https://github.com/Marcus-V-Freitas/MVFC.Idempotence/compare/v1.2.5...v2.0.0
 [1.2.5]: https://github.com/Marcus-V-Freitas/MVFC.Idempotence/compare/v1.2.4...v1.2.5
 [1.2.4]: https://github.com/Marcus-V-Freitas/MVFC.Idempotence/compare/v1.2.3...v1.2.4
